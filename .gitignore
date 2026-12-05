@@ -1,0 +1,30 @@
+# AWS & Cloud Secrets (NEVER commit these)
+*.pem
+*.key
+.env
+.env.*
+credentials
+aws-credentials*
+
+# Terraform sensitive state & cache files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+override.tf
+override.tf.json
+
+# Python / Node / Local builds
+__pycache__/
+*.pyc
+venv/
+.venv/
+node_modules/
+dist/
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
