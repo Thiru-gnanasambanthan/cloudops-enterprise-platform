@@ -11,7 +11,7 @@ An end-to-end, cloud-native infrastructure, automation, and deployment ecosystem
 
 ## Project Progress
 - [x] Phase 0: AWS Account Security, Billing Alerts & GitHub Setup
-- [ ] Phase 1: Virtual Server (EC2) & Docker Basics
+- [x] Phase 1: Virtual Server (EC2) & Docker Basics
 - [ ] Phase 2: Custom VPC Networking, S3 Lifecycle & Cloud Database
 - [ ] Phase 3: Serverless (Lambda + API Gateway) & Kubernetes Microservices
 - [ ] Phase 4: IAM Least Privilege, Encryption & CloudWatch Monitoring
