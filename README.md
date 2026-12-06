@@ -16,7 +16,7 @@ An end-to-end, cloud-native infrastructure, automation, and deployment ecosystem
 - [x] Phase 3: Serverless (Lambda + API Gateway) & Kubernetes Microservices
 - [x] Phase 4: IAM Least Privilege, Encryption & CloudWatch Monitoring
 - [x] Phase 5: Infrastructure as Code (Terraform)
-- [ ] Phase 6: Automated CI/CD Pipeline (GitHub Actions + CodePipeline)
+- [x] Phase 6: Automated CI/CD Pipeline (GitHub Actions + CodePipeline)
 - [ ] Phase 7: Big Data, Real-Time Streaming & ML Inference
 - [ ] Phase 8: No-Code App Integration & Final Architecture Documentation
 
