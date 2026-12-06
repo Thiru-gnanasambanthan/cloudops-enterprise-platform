@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CloudOps Serverless Order Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 20px; background: #0f172a; color: #f8fafc; }
+    h1 { color: #38bdf8; }
+    .row { display: flex; gap: 10px; margin: 20px 0; }
+    input { flex: 1; padding: 10px; border-radius: 6px; border: none; font-size: 16px; }
+    button { padding: 10px 18px; border: none; border-radius: 6px; background: #0ea5e9; color: white; font-weight: bold; cursor: pointer; }
+    .card { background: #1e293b; padding: 14px; border-radius: 8px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1>CloudOps Serverless Order Portal</h1>
+  <p>Powered by AWS API Gateway + Lambda + DynamoDB (ap-southeast-2)</p>
+  <div class="row">
+    <input id="itemInput" type="text" placeholder="Enter order item (e.g. Kubernetes Cluster)" />
+    <button onclick="createOrder()">Create Order</button>
+    <button onclick="loadOrders()">Refresh</button>
+  </div>
+  <div id="ordersList">Loading orders...</div>
+
+  <script>
+    const API_URL = "https://zdp7wopmog.execute-api.ap-southeast-2.amazonaws.com/default/cloudops-order-api";
+
+    async function loadOrders() {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      const el = document.getElementById("ordersList");
+      el.innerHTML = data.orders.map(o =>
+        `<div class="card"><strong>${o.item}</strong> — ID: <code>${o.orderId}</code> | Status: ${o.status}</div>`
+      ).join("") || "<p>No orders yet.</p>";
+    }
+
+    async function createOrder() {
+      const input = document.getElementById("itemInput");
+      if (!input.value.trim()) return;
+      await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ item: input.value.trim() })
+      });
+      input.value = "";
+      loadOrders();
+    }
+
+    loadOrders();
+  </script>
+</body>
+</html>
