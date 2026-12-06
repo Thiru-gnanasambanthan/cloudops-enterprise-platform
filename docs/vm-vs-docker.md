@@ -11,5 +11,7 @@ In Phase 1, the same web application was deployed twice on `ap-southeast-2` (Syd
 | **Best Used For** | Strong OS isolation, running mixed OS workloads | Microservices, CI/CD pipelines, fast scaling |
 
 ## Screenshots
-- **EC2 Nginx (IaaS):** `../screenshots/phase1-ec2-nginx.png`
-- **Docker Container:** `../screenshots/phase1-docker-web.png`
+[../screenshots/phase1-ec2-nginx.png]
+
+[../screenshots/phase1-docker-web.png]
+

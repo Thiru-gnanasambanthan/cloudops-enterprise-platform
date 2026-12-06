@@ -17,6 +17,9 @@
 - **Amazon RDS (PostgreSQL):** `cloudops-postgres-db` deployed in `cloudops-private-db-subnets` with **Public access = No** and attached to `cloudops-db-sg`.
 
 ## Screenshots
-- **VPC Resource Map:** `../screenshots/phase2-vpc-map.png`
-- **S3 Lifecycle Policy:** `../screenshots/phase2-s3-lifecycle.png`
-- **Private RDS Connectivity:** `../screenshots/phase2-rds-private.png`
+[../screenshots/phase2-vpc-map.png]
+
+[../screenshots/phase2-s3-lifecycle.png]
+
+[../screenshots/phase2-rds-private.png]
+
