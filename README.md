@@ -14,7 +14,7 @@ An end-to-end, cloud-native infrastructure, automation, and deployment ecosystem
 - [x] Phase 1: Virtual Server (EC2) & Docker Basics
 - [x] Phase 2: Custom VPC Networking, S3 Lifecycle & Cloud Database
 - [x] Phase 3: Serverless (Lambda + API Gateway) & Kubernetes Microservices
-- [ ] Phase 4: IAM Least Privilege, Encryption & CloudWatch Monitoring
+- [x] Phase 4: IAM Least Privilege, Encryption & CloudWatch Monitoring
 - [ ] Phase 5: Infrastructure as Code (Terraform)
 - [ ] Phase 6: Automated CI/CD Pipeline (GitHub Actions + CodePipeline)
 - [ ] Phase 7: Big Data, Real-Time Streaming & ML Inference
