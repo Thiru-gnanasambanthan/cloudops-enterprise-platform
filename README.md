@@ -1,13 +1,21 @@
 # CloudOps Enterprise Platform
 
-An end-to-end, cloud-native infrastructure, automation, and deployment ecosystem built on **AWS**.
+An end-to-end, cloud-native infrastructure, DevOps automation, security, monitoring, and deployment ecosystem built on **AWS (`ap-southeast-2`)**.
 
-## Tech Stack
-- **Cloud:** AWS (EC2, VPC, S3, RDS/DynamoDB, Lambda, API Gateway, IAM, CloudWatch, ECR, CodePipeline, Kinesis, EMR, Redshift, SageMaker)
-- **Containers & Orchestration:** Docker, Kubernetes
-- **Infrastructure as Code:** Terraform
-- **CI/CD:** GitHub Actions, AWS CodePipeline
-- **No-Code Frontend:** Mendix / OutSystems
+## Live Deployments
+- **Serverless Web Portal (GitHub Pages + AWS API Gateway + Lambda + DynamoDB):** https://thiru-gnanasambanthan.github.io/cloudops-enterprise-platform/
+- **No-Code Cloud App (OutSystems + AWS API Gateway):** https://personal-yfamgcsm.outsystemscloud.com/CloudOpsPortal/OrdersDashboard
+
+## Final Capstone Deliverables
+| # | Deliverable | Location |
+| :--- | :--- | :--- |
+| 1 | **Full Cloud Architecture Document** | [docs/architecture-document.md](./docs/architecture-document.md) |
+| 2 | **IaC Scripts (Terraform)** | [terraform/README.md](./terraform/README.md) |
+| 3 | **CI/CD Pipeline Files (GitHub Actions)** | [.github/workflows/ci-cd.yml](./.github/workflows/ci-cd.yml) |
+| 4 | **Docker Images & Kubernetes Manifests** | [services/](./services/) & [k8s/](./k8s/) |
+| 5 | **Monitoring Dashboard & Alert Screenshots** | [docs/phase4-security-monitoring.md](./docs/phase4-security-monitoring.md) |
+| 6 | **Deployed Cloud Apps (URLs + Screenshots)** | [docs/phase3-serverless-microservices.md](./docs/phase3-serverless-microservices.md) & [phase8-nocode-app.png](./screenshots/phase8-nocode-app.png) |
+| 7 | **Big Data + ML Pipeline Summary** | [docs/bigdata-ml-summary.md](./docs/bigdata-ml-summary.md) |
 
 ## Project Progress
 - [x] Phase 0: AWS Account Security, Billing Alerts & GitHub Setup
@@ -16,17 +24,13 @@ An end-to-end, cloud-native infrastructure, automation, and deployment ecosystem
 - [x] Phase 3: Serverless (Lambda + API Gateway) & Kubernetes Microservices
 - [x] Phase 4: IAM Least Privilege, Encryption & CloudWatch Monitoring
 - [x] Phase 5: Infrastructure as Code (Terraform)
-- [x] Phase 6: Automated CI/CD Pipeline (GitHub Actions + CodePipeline)
+- [x] Phase 6: Automated CI/CD Pipeline (GitHub Actions + Amazon ECR)
 - [x] Phase 7: Big Data, Real-Time Streaming & ML Inference
-- [ ] Phase 8: No-Code App Integration & Final Architecture Documentation
+- [x] Phase 8: No-Code App Integration (OutSystems) & Final Architecture Documentation
 
-## Repository Structure
-- `docs/` — Architecture document, comparisons, and diagrams
-- `terraform/` — Infrastructure as Code modules
-- `.github/workflows/` — Automated CI/CD pipelines
-- `services/` — Microservices code, Dockerfiles, and tests
-- `k8s/` — Kubernetes deployment manifests
-- `serverless/` — AWS Lambda functions and API Gateway configs
-- `data-ml/` — Streaming, Big Data, and ML scripts
-- `security/` — Sanitized IAM policies
-- `screenshots/` — Monitoring dashboards, alerts, and live app proof
+## Tech Stack
+- **Cloud:** AWS (EC2, VPC, S3, RDS PostgreSQL, DynamoDB, Lambda, API Gateway, IAM, CloudWatch, SNS, ECR, SQS)
+- **Containers & Orchestration:** Docker, Kubernetes (`k3s` + Traefik Ingress)
+- **Infrastructure as Code:** Terraform (16 modular AWS resources)
+- **CI/CD:** GitHub Actions (Unit Tests, Terraform Validate, Docker Integration Test, ECR Push)
+- **No-Code Frontend:** OutSystems Reactive Web App
