@@ -25,14 +25,29 @@
   <script>
     const API_URL = "https://zdp7wopmog.execute-api.ap-southeast-2.amazonaws.com/default/cloudops-order-api";
 
-    async function loadOrders() {
-      const res = await fetch(API_URL);
-      const data = await res.json();
-      const el = document.getElementById("ordersList");
-      el.innerHTML = data.orders.map(o =>
-        `<div class="card"><strong>${o.item}</strong> — ID: <code>${o.orderId}</code> | Status: ${o.status}</div>`
-      ).join("") || "<p>No orders yet.</p>";
+    function orderCard(o) {
+      const card = document.createElement("div");
+      card.className = "card";
+      const name = document.createElement("strong");
+      name.textContent = o.item;
+      const id = document.createElement("code");
+      id.textContent = o.orderId;
+      card.append(name, " — ID: ", id, ` | Status: ${o.status}`);
+      return card;
     }
+
+    async function loadOrders() {
+      const el = document.getElementById("ordersList");
+      const res = await fetch(API_URL);
+      if (!res.ok) {
+        el.textContent = "Could not load orders. Try again shortly.";
+        return;
+      }
+      const data = await res.json();
+      el.replaceChildren(...data.orders.map(orderCard));
+      if (!data.orders.length) el.textContent = "No orders yet.";
+    }
+
 
     async function createOrder() {
       const input = document.getElementById("itemInput");
