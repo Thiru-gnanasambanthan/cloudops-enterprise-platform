@@ -20,7 +20,9 @@ jobs:
           python-version: "3.12"
 
       - name: Run microservice unit tests
-        run: python -m unittest discover -s services/user-service -v
+        run: |
+          python -m unittest discover -s services/user-service -v
+          python -m unittest discover -s services/order-service -v
 
       - name: Syntax check all Python services & Lambdas
         run: |

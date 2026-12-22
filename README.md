@@ -2,9 +2,35 @@
 
 An end-to-end, cloud-native infrastructure, DevOps automation, security, monitoring, and deployment ecosystem built on **AWS (`ap-southeast-2`)**.
 
+![CloudOps CI/CD](https://github.com/Thiru-gnanasambanthan/cloudops-enterprise-platform/actions/workflows/ci-cd.yml/badge.svg)
+
 ## Live Deployments
 - **Serverless Web Portal (GitHub Pages + AWS API Gateway + Lambda + DynamoDB):** https://thiru-gnanasambanthan.github.io/cloudops-enterprise-platform/
 - **No-Code Cloud App (OutSystems + AWS API Gateway):** https://personal-yfamgcsm.outsystemscloud.com/CloudOpsPortal/OrdersDashboard
+## System Architecture
+
+```mermaid
+flowchart LR
+    U["Users"] --> GP["GitHub Pages Portal"]
+    U --> OS["OutSystems No-Code App"]
+    GP --> APIGW["Amazon API Gateway (HTTPS)"]
+    OS --> APIGW
+    APIGW --> L1["AWS Lambda (cloudops-order-api)"]
+    L1 --> DDB["Amazon DynamoDB (cloudops-orders)"]
+
+    U --> ING["Kubernetes Traefik Ingress (EC2 k3s)"]
+    ING --> US["user-service (2 Replicas)"]
+    ING --> ORD["order-service (2 Replicas)"]
+
+    PROD["Python Stream Producer"] --> SQS["Amazon SQS"]
+    SQS --> ML["ML Inference Consumer"]
+    ML --> S3["Amazon S3 Data Lake"]
+    S3 --> L2["AWS Lambda (cloudops-s3-trigger)"]
+    L2 --> CW["CloudWatch & SNS Alerts"]
+
+    GH["GitHub Push (main)"] --> GA["GitHub Actions (Tests + Terraform + Trivy Scan)"]
+    GA --> ECR["Amazon ECR"]
+```
 
 ## Final Capstone Deliverables
 | # | Deliverable | Location |
@@ -32,5 +58,5 @@ An end-to-end, cloud-native infrastructure, DevOps automation, security, monitor
 - **Cloud:** AWS (EC2, VPC, S3, RDS PostgreSQL, DynamoDB, Lambda, API Gateway, IAM, CloudWatch, SNS, ECR, SQS)
 - **Containers & Orchestration:** Docker, Kubernetes (`k3s` + Traefik Ingress)
 - **Infrastructure as Code:** Terraform (16 modular AWS resources)
-- **CI/CD:** GitHub Actions (Unit Tests, Terraform Validate, Docker Integration Test, ECR Push)
 - **No-Code Frontend:** OutSystems Reactive Web App
+- **CI/CD & DevSecOps:** GitHub Actions (Unit Tests, Terraform Validate, Docker Integration Test, Trivy CVE Scan, Amazon ECR Push)

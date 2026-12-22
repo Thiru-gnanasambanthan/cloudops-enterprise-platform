@@ -1,10 +1,12 @@
 import json
+import os
 import uuid
 from datetime import datetime, timezone
 import boto3
+from botocore.exceptions import ClientError
 
 dynamodb = boto3.resource("dynamodb")
-table = dynamodb.Table("cloudops-orders")
+table = dynamodb.Table(os.environ.get("TABLE_NAME", "cloudops-orders"))
 
 HEADERS = {
     "Content-Type": "application/json",
@@ -42,8 +44,16 @@ def lambda_handler(event, context):
             "status": "CREATED",
             "createdAt": datetime.now(timezone.utc).isoformat(),
         }
-        table.put_item(Item=item)
+        try:
+            table.put_item(Item=item)
+        except ClientError as exc:
+            print(f"[ERROR] DynamoDB PutItem failed: {exc}")
+            return reply(500, {"error": "Failed to save order"})
         return reply(201, {"message": "Order created", "order": item})
 
-    response = table.scan()
+    try:
+        response = table.scan()
+    except ClientError as exc:
+        print(f"[ERROR] DynamoDB Scan failed: {exc}")
+        return reply(500, {"error": "Failed to fetch orders"})
     return reply(200, {"orders": response.get("Items", [])})

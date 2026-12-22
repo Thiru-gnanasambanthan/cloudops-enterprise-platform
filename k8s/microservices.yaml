@@ -18,6 +18,25 @@ spec:
           imagePullPolicy: Never
           ports:
             - containerPort: 5001
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /users
+              port: 5001
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /users
+              port: 5001
+            initialDelaySeconds: 5
+            periodSeconds: 15
 ---
 apiVersion: v1
 kind: Service
@@ -50,6 +69,25 @@ spec:
           imagePullPolicy: Never
           ports:
             - containerPort: 5002
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /orders
+              port: 5002
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /orders
+              port: 5002
+            initialDelaySeconds: 5
+            periodSeconds: 15
 ---
 apiVersion: v1
 kind: Service
