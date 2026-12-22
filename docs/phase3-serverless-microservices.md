@@ -10,10 +10,10 @@
 - **Orchestration (`k8s/microservices.yaml` & `k8s/ingress.yaml`):** Deployed 2 replicas of each service behind ClusterIP Services and a **Traefik Ingress** routing `/users` and `/orders` on Port 80.
 
 ## Screenshots
-[../screenshots/phase3-serverless-api.png]
+![phase3-serverless-api.png](../screenshots/phase3-serverless-api.png)
 
-[../screenshots/phase3-s3-trigger.png]
+![phase3-s3-trigger.png](../screenshots/phase3-s3-trigger.png)
 
-[../screenshots/phase3-k8s-microservices.png]
+![phase3-k8s-microservices.png](../screenshots/phase3-k8s-microservices.png)
 
-[../screenshots/phase3-serverless-webapp.png]
+![phase3-serverless-webapp.png](../screenshots/phase3-serverless-webapp.png)

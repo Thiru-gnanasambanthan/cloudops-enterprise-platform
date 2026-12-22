@@ -24,7 +24,7 @@ Architecture Flow:
 - **Private Subnets (2):** Isolated with no direct internet route; hosts `cloudops-postgres-db` (Amazon RDS PostgreSQL, Public Access = No).
 - **Terraform IaC (`terraform/`):** Automates 16 AWS resources across VPC, S3, EC2, and Lambda.
 
-[../screenshots/phase2-vpc-map.png]
+![phase2-vpc-map.png](../screenshots/phase2-vpc-map.png)
 ## 4. Microservices Architecture
 - **Services (`services/`):** `user-service` (Python 3.12 Alpine, Port 5001, unit-tested via `test_app.py`) and `order-service` (Python 3.12 Alpine, Port 5002).
 - **Kubernetes (`k8s/`):** `microservices.yaml` runs 2 replicas per service behind ClusterIP Services; `ingress.yaml` routes `/users` and `/orders` on Port 80.
@@ -40,4 +40,4 @@ Python Stream Producer -> Amazon SQS (`cloudops-order-stream-queue`) -> Automate
 - **Monitoring & Secrets:** CloudWatch Dashboard (`CloudOps-Monitoring-Dashboard`), SNS email alert (`CloudOps-Lambda-Error-Alarm`), AWS Budget alerts, GitHub Encrypted Secrets, and `.gitignore` blocking `.pem` and `.tfstate` files.
 
 ## 7. No-Code Integration Proof
-[../screenshots/phase8-nocode-app.png]
+![phase8-nocode-app.png](../screenshots/phase8-nocode-app.png)

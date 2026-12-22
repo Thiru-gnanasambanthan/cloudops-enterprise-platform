@@ -15,9 +15,9 @@
 - **Automated Alerting:** `CloudOps-Lambda-Error-Alarm` triggers an SNS email (`CloudOps-Alerts-Topic`) whenever Lambda errors >= 1, alongside AWS Billing Budget alerts configured in Phase 0.
 
 ## Screenshots
-[../screenshots/phase4-iam-least-privilege.png]
+![phase4-iam-least-privilege.png](../screenshots/phase4-iam-least-privilege.png)
 
-[../screenshots/phase4-cloudwatch-dashboard.png]
+![phase4-cloudwatch-dashboard.png](../screenshots/phase4-cloudwatch-dashboard.png)
 
-[../screenshots/phase4-cloudwatch-alarm.png]
+![phase4-cloudwatch-alarm.png](../screenshots/phase4-cloudwatch-alarm.png)
 

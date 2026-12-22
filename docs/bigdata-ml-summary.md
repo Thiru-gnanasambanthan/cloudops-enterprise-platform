@@ -15,4 +15,4 @@ During testing on the AWS Free Plan, an organization-level **Service Control Pol
 - **ML Serving:** Automated Python inference scorer → **Amazon SageMaker Real-Time Endpoint**
 
 ## Proof
-[../screenshots/phase7-streaming-ml-analytics.png]
+![phase7-streaming-ml-analytics.png](../screenshots/phase7-streaming-ml-analytics.png)

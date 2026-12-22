@@ -14,6 +14,6 @@ Run these commands inside the `terraform/` directory:
 4. `terraform destroy` (to tear down all 16 resources cleanly)
 
 ## Proof
-[../screenshots/phase5-terraform-apply.png]
+![phase5-terraform-apply.png](../screenshots/phase5-terraform-apply.png)
 
-[../screenshots/phase5-terraform-destroy.png]
+![phase5-terraform-destroy.png](../screenshots/phase5-terraform-destroy.png)
