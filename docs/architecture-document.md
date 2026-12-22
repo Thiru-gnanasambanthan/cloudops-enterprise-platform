@@ -25,7 +25,6 @@ Architecture Flow:
 - **Terraform IaC (`terraform/`):** Automates 16 AWS resources across VPC, S3, EC2, and Lambda.
 
 [../screenshots/phase2-vpc-map.png]
-
 ## 4. Microservices Architecture
 - **Services (`services/`):** `user-service` (Python 3.12 Alpine, Port 5001, unit-tested via `test_app.py`) and `order-service` (Python 3.12 Alpine, Port 5002).
 - **Kubernetes (`k8s/`):** `microservices.yaml` runs 2 replicas per service behind ClusterIP Services; `ingress.yaml` routes `/users` and `/orders` on Port 80.

@@ -1,11 +1,15 @@
-import json, sqlite3
+import json
+import os
+import sqlite3
 import boto3
 
-REGION = "ap-southeast-2"
-S3_BUCKET = "cloudops-data-726305950597-ap-southeast-2-an"
+REGION = os.environ.get("AWS_REGION", "ap-southeast-2")
+S3_BUCKET = os.environ.get("S3_BUCKET", "cloudops-data-<AWS_ACCOUNT_ID>-ap-southeast-2-an")
+QUEUE_NAME = os.environ.get("SQS_QUEUE_NAME", "cloudops-order-stream-queue")
+
 sqs = boto3.client("sqs", region_name=REGION)
 s3 = boto3.client("s3", region_name=REGION)
-QUEUE_URL = sqs.get_queue_url(QueueName="cloudops-order-stream-queue")["QueueUrl"]
+QUEUE_URL = sqs.get_queue_url(QueueName=QUEUE_NAME)["QueueUrl"]
 
 def predict_order_priority(amount, latency_ms):
     score = round(min(0.99, (amount / 2500.0) * 0.7 + (latency_ms / 500.0) * 0.3), 2)
@@ -25,6 +29,10 @@ while len(enriched) < 10:
         enriched.append(event)
         print(f"[ML INFERENCE] {event['orderId']} | {event['item']} | ${event['amount']} -> {label} (conf={conf})")
         sqs.delete_message(QueueUrl=QUEUE_URL, ReceiptHandle=m["ReceiptHandle"])
+
+if not enriched:
+    print("No messages found in SQS queue. Exiting.")
+    raise SystemExit(0)
 
 # 1. Store enriched dataset in S3 Data Lake
 jsonl_body = "\n".join(json.dumps(e) for e in enriched)
