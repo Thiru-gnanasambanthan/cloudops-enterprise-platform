@@ -76,7 +76,7 @@ jobs:
           docker rm -f test-user-svc
       
       - name: Run Trivy container vulnerability scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           image-ref: "${{ steps.login-ecr.outputs.registry }}/cloudops-user-service:${{ github.sha }}"
           format: "table"
@@ -84,7 +84,7 @@ jobs:
           ignore-unfixed: true
           vuln-type: "os,library"
           severity: "CRITICAL,HIGH"
-          
+
       - name: Push verified Docker image to Amazon ECR
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
