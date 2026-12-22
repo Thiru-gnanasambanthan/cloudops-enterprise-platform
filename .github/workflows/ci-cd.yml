@@ -76,7 +76,7 @@ jobs:
           docker rm -f test-user-svc
       
       - name: Run Trivy container vulnerability scan
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "${{ steps.login-ecr.outputs.registry }}/cloudops-user-service:${{ github.sha }}"
           format: "table"
